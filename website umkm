@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roti Bakar Baba Ali</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #f8e7d1;
+            color: #310d08;
+        }
+
+        :root {
+            --merah: #ed101d;
+            --merah-tua: #a90000;
+            --cream: #f8e7d1;
+            --coklat: #8e0000;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: var(--merah-tua);
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #ffe28b;
+        }
+
+        .btn-pesan {
+            background: #fff0a4;
+            color: #240d00;
+            padding: 10px 17px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: .3s;
+        }
+
+        .btn-pesan:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* HERO */
+
+        .hero {
+            background: var(--merah);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .hero h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* KELEZATAN */
+
+        .kelezatan {
+            padding: 35px 5%;
+            background: var(--cream);
+        }
+
+        .intro {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .intro img {
+            width: 250px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .intro h2 {
+            color: var(--coklat);
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* BEST SELLER */
+
+        .judul-best {
+            text-align: center;
+            font-size: 28px;
+            color: var(--coklat);
+            margin-bottom: 20px;
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .menu-card {
+            text-align: center;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .menu-card h3 {
+            font-size: 14px;
+            margin: 10px 0 4px;
+        }
+
+        .menu-card .harga {
+            color: var(--coklat);
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .likes {
+            background: #130c0b;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            padding: 8px 3px;
+            margin-top: 8px;
+            border-radius: 3px;
+        }
+
+        /* LOKASI */
+
+        .lokasi {
+            background: var(--merah);
+            padding: 35px 5%;
+            text-align: center;
+        }
+
+        .lokasi h2 {
+            color: #fff0a4;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .lokasi-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .lokasi-container img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* TENTANG */
+
+        .tentang {
+            background: var(--cream);
+            padding: 40px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+        }
+
+        .tentang-text {
+            flex: 1;
+        }
+
+        .tentang h2 {
+            color: var(--coklat);
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .tentang p {
+            line-height: 1.9;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .tentang img {
+            width: 260px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* TESTIMONI */
+
+        .testimoni {
+            background: var(--merah);
+            padding: 40px 5%;
+        }
+
+        .testimoni-box {
+            background: var(--cream);
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 25px;
+        }
+
+        .testimoni h2 {
+            text-align: center;
+            font-size: 30px;
+            font-weight: normal;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .testimoni-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .testimoni-container img {
+            width: 100%;
+            height: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .testimoni-kanan {
+            display: grid;
+            gap: 15px;
+        }
+
+        .testimoni-kanan img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--merah-tua);
+            color: white;
+            padding: 25px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-icons a {
+            width: 45px;
+            height: 45px;
+            background: #080808;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+        }
+
+        footer p {
+            font-style: italic;
+            font-size: 17px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE TABLET */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 10px 3%;
+            }
+
+            nav {
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            .logo img {
+                width: 42px;
+                height: 38px;
+            }
+
+            .btn-pesan {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 250px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .intro img {
+                width: 200px;
+                height: 150px;
+            }
+
+            .menu-container {
+                gap: 10px;
+            }
+
+            .menu-card img {
+                height: 100px;
+            }
+
+            .menu-card h3 {
+                font-size: 12px;
+            }
+
+            .likes {
+                font-size: 8px;
+            }
+
+            .lokasi-container img {
+                height: 190px;
+            }
+        }
+
+        /* RESPONSIVE HP */
+
+        @media (max-width: 480px) {
+
+            header {
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: center;
+            }
+
+            .logo {
+                margin-right: auto;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            .btn-pesan {
+                font-size: 10px;
+            }
+
+            .hero {
+                min-height: 210px;
+                padding: 35px 15px;
+            }
+
+            .hero h1 {
+                font-size: 21px;
+            }
+
+            .hero h3 {
+                font-size: 16px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .kelezatan {
+                padding: 25px 4%;
+            }
+
+            .intro {
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .intro img {
+                width: 42%;
+                height: 115px;
+            }
+
+            .intro h2 {
+                font-size: 16px;
+            }
+
+            .intro p {
+                font-size: 11px;
+                line-height: 1.6;
+            }
+
+            .judul-best {
+                font-size: 23px;
+            }
+
+            .menu-container {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 5px;
+            }
+
+            .menu-card img {
+                height: 65px;
+            }
+
+            .menu-card h3 {
+                font-size: 9px;
+                line-height: 1.3;
+            }
+
+            .menu-card .harga {
+                font-size: 10px;
+            }
+
+            .likes {
+                font-size: 6px;
+                padding: 5px 1px;
+            }
+
+            .lokasi {
+                padding: 25px 4%;
+            }
+
+            .lokasi h2 {
+                font-size: 26px;
+            }
+
+            .lokasi-container {
+                gap: 12px;
+            }
+
+            .lokasi-container img {
+                height: 130px;
+            }
+
+            .tentang {
+                padding: 30px 4%;
+                gap: 12px;
+            }
+
+            .tentang h2 {
+                font-size: 17px;
+            }
+
+            .tentang p {
+                font-size: 11px;
+                line-height: 1.7;
+            }
+
+            .tentang img {
+                width: 40%;
+                height: 130px;
+            }
+
+            .testimoni {
+                padding: 25px 4%;
+            }
+
+            .testimoni-box {
+                padding: 18px 12px;
+                border-radius: 20px;
+            }
+
+            .testimoni h2 {
+                font-size: 24px;
+            }
+
+            .testimoni-container {
+                gap: 10px;
+            }
+
+            .testimoni-container img {
+                max-height: 300px;
+            }
+
+            .testimoni-kanan {
+                gap: 10px;
+            }
+
+            .testimoni-kanan img {
+                height: 145px;
+            }
+
+            footer {
+                padding: 18px 10px;
+                gap: 15px;
+            }
+
+            .footer-icons a {
+                width: 38px;
+                height: 38px;
+                font-size: 20px;
+            }
+
+            footer p {
+                font-size: 13px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+
+        <div class="logo">
+            <img src="https://files.catbox.moe/47h68p.png" alt="Logo Baba Ali">
+        </div>
+
+        <nav>
+            <a href="#menu">Menu</a>
+            <a href="#best-seller">Terlaris</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#testimoni">Testimoni</a>
+
+            <a href="https://wa.me/6281234567890"
+               class="btn-pesan">
+               Pesan Sekarang!
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div>
+            <h1>ROTI JHON & ROTI BAKAR BABA ALI</h1>
+
+            <h3>Kelezatan di Setiap Gigitan!</h3>
+
+            <p>
+                Nikmati roti pilihan dengan rasa yang nikmat
+                dan harga bersahabat.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- KELEZATAN -->
+    <section class="kelezatan" id="menu">
+
+        <div class="intro">
+
+            <img src="https://files.catbox.moe/e4y9zr.jpg"
+                 alt="Roti Bakar Baba Ali">
+
+            <div>
+                <h2>Kelezatan yang bikin nagih!</h2>
+
+                <p>
+                    Dibuat dengan bahan pilihan, dipadukan dengan
+                    berbagai topping favorit yang melimpah.
+                    Nikmati kelezatan roti jhon dan roti bakar
+                    yang hangat, manis, gurih dan pastinya
+                    bikin ketagihan!
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- BEST SELLER -->
+        <h2 class="judul-best" id="best-seller">
+            best seller
+        </h2>
+
+        <div class="menu-container">
+
+            <div class="menu-card">
+                <img src="https://files.catbox.moe/gga2qt.jpg"
+                     alt="Coklat Strawberry">
+
+                <h3>coklat - strawberry</h3>
+                <p class="harga">15.000</p>
+                <div class="likes">♡ 200 orang menyukai ini</div>
+            </div>
+
+
+            <div class="menu-card">
+                <img src="https://files.catbox.moe/b1fdl4.jpg"
+                     alt="Coklat Coklat">
+
+                <h3>coklat - coklat</h3>
+                <p class="harga">17.000</p>
+                <div class="likes">♡ 250 orang menyukai ini</div>
+            </div>
+
+
+            <div class="menu-card">
+                <img src="https://files.catbox.moe/zz8l8d.jpg"
+                     alt="Coklat Keju">
+
+                <h3>coklat - keju</h3>
+                <p class="harga">18.000</p>
+                <div class="likes">♡ 200 orang menyukai ini</div>
+            </div>
+
+
+            <div class="menu-card">
+                <img src="https://files.catbox.moe/imkgka.jpg"
+                     alt="Coklat Matcha">
+
+                <h3>coklat - matcha</h3>
+                <p class="harga">17.000</p>
+                <div class="likes">♡ 350 orang menyukai ini</div>
+            </div>
+
+
+            <div class="menu-card">
+                <img src="https://files.catbox.moe/5xe3lz.jpg"
+                     alt="Coklat Kacang">
+
+                <h3>coklat - kacang</h3>
+                <p class="harga">15.000</p>
+                <div class="likes">♡ 175 orang menyukai ini</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOKASI -->
+    <section class="lokasi" id="lokasi">
+
+        <h2>Lokasi</h2>
+
+        <div class="lokasi-container">
+
+            <img src="https://files.catbox.moe/jk65av.jpg"
+                 alt="Lokasi Roti Bakar Baba Ali">
+
+            <img src="https://files.catbox.moe/t3ieaw.jpg"
+                 alt="Tempat Penjualan Roti">
+
+        </div>
+
+    </section>
+
+
+    <!-- TENTANG -->
+    <section class="tentang" id="tentang">
+
+        <div class="tentang-text">
+
+            <h2>Tentang Roti Bakar Baba Ali</h2>
+
+            <p>
+                Roti Bakar Baba Ali adalah pilihan tepat
+                untuk pecinta roti bakar dan roti jhon.
+                Dengan rasa yang lezat, bahan berkualitas,
+                dan harga yang ramah di kantong, kami selalu
+                berusaha memberikan yang terbaik untuk
+                pelanggan kami.
+            </p>
+
+            <a href="https://wa.me/6281234567890"
+               class="btn-pesan">
+               pesan sekarang!
+            </a>
+
+        </div>
+
+        <img src="https://files.catbox.moe/8664ph.jpg"
+             alt="Aneka Roti Bakar">
+
+    </section>
+
+
+    <!-- TESTIMONI -->
+    <section class="testimoni" id="testimoni">
+
+        <div class="testimoni-box">
+
+            <h2>testimoni</h2>
+
+            <div class="testimoni-container">
+
+                <img src="https://files.catbox.moe/kkjgmr.jpg"
+                     alt="Testimoni pelanggan">
+
+                <div class="testimoni-kanan">
+
+                    <img src="https://files.catbox.moe/hbfr6o.png"
+                         alt="Chat pelanggan">
+
+                    <img src="https://files.catbox.moe/6sfovs.png"
+                         alt="Ulasan pelanggan">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-icons">
+
+            <a href="https://wa.me/6281234567890"
+               title="WhatsApp">
+               ☎
+            </a>
+
+            <a href="https://maps.google.com/?q=Tamanan+Bangil+Pasuruan"
+               title="Lokasi">
+               📍
+            </a>
+
+        </div>
+
+        <p>copyright by dianpuspita</p>
+
+    </footer>
+
+</body>
+</html>
